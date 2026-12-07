@@ -184,6 +184,9 @@
     <ClCompile Include="CellPosition.cpp">
       <Filter>GUIClasses</Filter>
     </ClCompile>
+    <ClCompile Include="CardTwo.cpp">
+      <Filter>Cards</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMUgraphicsLib\auxil.h">
@@ -296,6 +299,9 @@
     </ClInclude>
     <ClInclude Include="CellPosition.h">
       <Filter>GUIClasses</Filter>
+    </ClInclude>
+    <ClInclude Include="CardTwo.h">
+      <Filter>Cards</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
