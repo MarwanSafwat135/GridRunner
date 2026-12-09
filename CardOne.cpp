@@ -2,7 +2,7 @@
 
 CardOne::CardOne(const CellPosition & pos) : Card(pos), walletAmount(0)
 {
-  
+    cardNumber = 1;
 }
 
 CardOne::~CardOne()
@@ -36,7 +36,7 @@ void CardOne::Apply(Grid* pGrid, Player* pPlayer)
 
 void CardOne::Save(ofstream & OutFile)
 {
-    OutFile << "1" << " " << position.GetCellNum()<< " " << walletAmount << endl;
+    OutFile << cardNumber << " " << position.GetCellNum()<< " " << walletAmount << endl;
     
 }
 void CardOne::Load(ifstream & InFile)
