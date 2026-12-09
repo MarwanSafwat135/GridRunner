@@ -33,6 +33,8 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
         if (pIn->IsCancel(x,y))
         {
             CancelAction();
+            pos.SetVCell(-1);
+            pos.SetHCell(-1);
             return;
         }
         CellPosition p(x, y);
@@ -47,19 +49,35 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
 
         //Validation of target the same start cell
         if (isTargetCellElevator)
-        {
+        {          
             // Target Validation: Cannot target itself
-            
+            if (pos.GetCellNum() == startPos.GetCellNum())
+            {
+                pGrid->PrintErrorMessage("Error: Target cell cannot be the same as source cell! Click another cell...");
+                continue;
+            }          
         }
-        // Validate Row Restriction Rule: Source Cell cannot be on Row 1 (Cells 1-11) or Row 9 (Cells 89-99)
-        // Vertical cell index vCell is 0-indexed (Row 0 is top / Row 8 is bottom)
        
-
-        // Validate Cell Restriction Rule: : Cell cannot be Start Cell (1) or End Cell (99)
-       
-
+        if (!isTargetCellElevator)
+        {
+            if (pos.VCell() == 0 || pos.VCell() == 8)
+            {
+                pGrid->PrintErrorMessage("Error: Source elevator cannot be placed in the first or last row! Click another cell...");
+                continue;
+            }
+        }
+        if (pos.GetCellNum() == 1 || pos.GetCellNum() == 99)
+        {
+            pGrid->PrintErrorMessage("Error: Elevator cannot be placed on cell 1 or cell 99! Click another cell...");
+            continue;
+        }
         //Check if it contains another GameObject
-       
+        if (pGrid->GetGameObject(pos) != nullptr)
+        {
+            pGrid->PrintErrorMessage("Error: Cell already contains another object! Click an empty cell...");
+            continue;
+
+        }
         valid = true;
     }
 }
@@ -76,18 +94,23 @@ void AddElevatorAction::ReadActionParameters()
     CellPosition pos;
     getValidCell(pos,false);
     startPos = pos;
-
+    if (!pos.IsValidCell())
+        return;
     // 2. Read a correct number of connected exit target elevators (1 to 4)
     pOut->PrintMessage("Enter number of connected target exit elevators (1 to 4):");
     int numTargets = 0;
     bool valid = false;
     while (!valid)
     {
-
-        
-
-        actualNumberOftargetPositions = numTargets;
-        valid = true;
+        numTargets = pIn->GetInteger(pOut);
+        if (numTargets <= 4 && numTargets >= 1) {         
+            actualNumberOftargetPositions = numTargets;
+            valid = true;
+        }
+        else
+        {
+            pGrid->PrintErrorMessage("Invalid number! Please enter a number between 1 and 4. Click to continue...");
+        }
     }
   
     // 3. Read a correct target cell position for each elevator
@@ -96,7 +119,9 @@ void AddElevatorAction::ReadActionParameters()
         pOut->PrintMessage("Click on Target Exit Elevator #" + to_string(i + 1) + "...");
         CellPosition targetPos;
         getValidCell(targetPos,true);
-        targetPositions[i]=targetPos;
+        if (!startPos.IsValidCell() || actualNumberOftargetPositions == 0)
+            return;
+        targetPositions[i] = targetPos;
     }
 
     // Clear status bar after reading inputs
@@ -109,7 +134,8 @@ void AddElevatorAction::Execute()
     // 1. Read parameters first
     ReadActionParameters();
 
-
+    if (!startPos.IsValidCell() || actualNumberOftargetPositions == 0)
+        return;
     // 2. Create Source Elevator object and Target Elevator objects with parameters read
     Elevator* pSourceElevator = new Elevator(startPos);
     Elevator ** pTargetElevators= new Elevator*[4];
@@ -130,5 +156,13 @@ void AddElevatorAction::Execute()
     }
     //4.Form the elevator group
     pSourceElevator->formElevatorsGroup();
-  
+    delete[] pTargetElevators;
+}
+
+void AddElevatorAction::CancelAction()
+{
+    actualNumberOftargetPositions = 0;
+    startPos.SetVCell(-1);
+    startPos.SetHCell(-1);
+    pManager->GetGrid()->GetOutput()->ClearStatusBar();
 }
