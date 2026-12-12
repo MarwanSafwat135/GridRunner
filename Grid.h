@@ -29,7 +29,6 @@ class Grid
 
 public:
     Grid(Input * pIn, Output * pOut);
-    ~Grid();
 
     // Adding/Removing GameObjects
     Cell* AddObjectToCell(GameObject * pNewObject);

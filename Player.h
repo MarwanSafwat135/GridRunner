@@ -16,7 +16,10 @@ class Player
 	int turnCount;         // a counter that starts with 0, is incremented with each dice roll
 	                       // and reset again when reached 3
 	                       // it is used to indicate when to move and when to add to your wallet
-	
+	int num_of_turns_banned; //a counter that starts with 0, is incremented with every turn the player is banned from
+	int turncount_afterbanned; //a counter that count to four then reset to make the player get 30 coins
+
+	bool get_banned; //a status that indicates if the player is banned from play or not
 public:
 
 	Player(Cell * pCell, int playerNum); // Constructor making any needed initializations
@@ -29,7 +32,12 @@ public:
 	void SetWallet(int wallet);		// A setter for the wallet
 	int GetWallet() const;			// a getter for the wallet
 
+
+
+	void set_data_default(); //A setter for all data members of the player
+
 	int GetTurnCount() const;		// A getter for the turnCount
+	int GetPlayernum() const;		// A getter for player number
 
 	///TODO: You can add setters and getters for data members here (if needed)
 
@@ -48,8 +56,8 @@ public:
 	void AppendPlayerInfo(string & playersInfo) const; // Appends player's info to the input string, 
 	                                                   // for example: P0(wallet, turnCount)
 
-	void SetBannedTurns(int turns); // Sets the number of turns the player is banned from rolling the dice(From Card 3)
-	void SetExtraTurns(int turns); // Sets the number of extra turns the player has to roll the dice(From Card 4)
+	bool BannedTurns(); // Sets the number of turns the player is banned from rolling the dice(From Card 3)
+	bool ExtraTurns(); // Sets the number of extra turns the player has to roll the dice(From Card 4)
 
 };
 

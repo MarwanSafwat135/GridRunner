@@ -6,6 +6,9 @@ Player::Player(Cell * pCell, int playerNum) : stepCount(0), wallet(100), playerN
 {
 	this->pCell = pCell;
 	this->turnCount = 0;
+	this->num_of_turns_banned = 0;
+	this->turncount_afterbanned = 0;
+	this->get_banned = false;
 
 	// Make all the needed initialization or validations
 }
@@ -38,6 +41,39 @@ int Player::GetTurnCount() const
 	return turnCount;
 }
 
+int Player::GetPlayernum() const
+{
+	return playerNum;
+}
+
+//void Player :: setTurnCount(int turn)
+//{
+//	this->turnCount = turn;
+//}
+//void Player:: setstepCount(int step)
+//{
+//	this->stepCount = step;
+//}
+//void Player::setnum_of_turns_banned(int turns_banned)
+//{
+//	this->num_of_turns_banned = turns_banned;
+//}
+//void Player:: setturncount_afterbanned(int turns_count)
+//{
+//	this->turncount_afterbanned = turns_count;
+//}
+
+
+void Player :: set_data_default()
+{
+	this->SetWallet(100);
+	this->stepCount = 0;
+	this->turnCount = 0;
+	this->num_of_turns_banned = 0;
+	this->turncount_afterbanned = 0;
+	this->get_banned = false;
+}
+
 // ====== Drawing Functions ======
 
 void Player::Draw(Output* pOut) const
@@ -46,7 +82,7 @@ void Player::Draw(Output* pOut) const
 
 
 	///TODO: use the appropriate output function to draw the player with "playerColor"
-
+	pOut->DrawPlayer(pCell->GetCellPosition(), playerNum, playerColor);
 }
 
 void Player::ClearDrawing(Output* pOut) const
@@ -55,14 +91,25 @@ void Player::ClearDrawing(Output* pOut) const
 	
 	
 	///TODO: use the appropriate output function to draw the player with "cellColor" (to clear it)
+	pOut->DrawPlayer(pCell->GetCellPosition(), playerNum, cellColor);
+}
 
+bool Player::BannedTurns() {
+	get_banned = true;
+	return get_banned;
 }
 
 // ====== Game Functions ======
 
-void Player::Move(Grid * pGrid, int diceNumber)
+void Player::Move(Grid* pGrid, int diceNumber)
 {
-
+	if (num_of_turns_banned >= 4) {
+		turncount_afterbanned++;
+		if (turncount_afterbanned == 4) {
+			SetWallet(GetWallet() + 30);
+			turncount_afterbanned = 0;
+		}
+	}
 	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
 
 
@@ -70,22 +117,42 @@ void Player::Move(Grid * pGrid, int diceNumber)
 
 
 	// 1- Increment the turnCount because calling Move() means that the player has rolled the dice once
-	
+	turnCount++;
 	// 2- Check the turnCount to know if the wallet recharge turn comes (recharge wallet instead of move)
 	//    If yes, recharge wallet and reset the turnCount and return from the function (do NOT move)
-	
-	// 3- Set the justRolledDiceNum with the passed diceNumber
+	if (turnCount == 4) {
+		turnCount = 0;
+		SetWallet(GetWallet() + diceNumber * 10);
+		return;
+	}
 
+	if (get_banned) {
+		num_of_turns_banned++;
+		if (num_of_turns_banned % 2 == 0) {
+			get_banned = false;
+		}
+		return;
+	}
+
+
+	// 3- Set the justRolledDiceNum with the passed diceNumber
+	justRolledDiceNum = diceNumber;
 	// 4- Get the player current cell position, say "pos", and add to it the diceNumber (update the position)
 	//    Using the appropriate function of CellPosition class to update "pos"
-
+	CellPosition pos = pCell->GetCellPosition();
+	pos.AddCellNum(justRolledDiceNum);
 	// 5- Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed position, "pos" (the updated one)
 	//    the importance of this function is that it Updates the pCell pointer of the player and Draws it in the new position
-
+	pGrid->UpdatePlayerCell(this, pos);
 	// 6- Apply() the game object of the reached cell (if any)
+	if (pCell->HasCard() || pCell->HasElevator()) {
+		pCell->GetGameObject()->Apply(pGrid,this);
+	}
 
 	// 7- Check if the player reached the end cell of the whole game, and if yes, Set end game with true: pGrid->SetEndGame(true)
-
+	if (pCell->GetCellPosition().GetCellNum() == 99) {
+		pGrid->SetEndGame(true);
+	}
 }
 
 void Player::AppendPlayerInfo(string & playersInfo) const

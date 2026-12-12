@@ -54,6 +54,7 @@ void Grid::RemoveObjectFromCell(const CellPosition & pos)
 {
     if (pos.IsValidCell())
     {
+        delete CellList[pos.VCell()][pos.HCell()]->GetGameObject();
         CellList[pos.VCell()][pos.HCell()]->SetGameObject(NULL);
     }
 }
@@ -74,6 +75,19 @@ Card* Grid::GetClipboard() const { return Clipboard; }
 
 void Grid::SetEndGame(bool endGame) { this->endGame = endGame; }
 bool Grid::GetEndGame() const { return endGame; }
+
+
+Elevator* Grid::HasElevator(const CellPosition& pos) const
+{
+    GameObject * pGameObject = CellList[pos.VCell()][pos.HCell()]->GetGameObject();
+    return dynamic_cast<Elevator*>(pGameObject);
+}
+
+Card* Grid::HasCard(const CellPosition& pos) const
+{
+    GameObject* pGameObject = CellList[pos.VCell()][pos.HCell()]->GetGameObject();
+    return dynamic_cast<Card*>(pGameObject);
+}
 
 void Grid::AdvanceCurrentPlayer()
 {
