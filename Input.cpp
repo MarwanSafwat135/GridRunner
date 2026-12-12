@@ -142,13 +142,13 @@ CellPosition Input::GetCellClicked() const
 }
 
 //new complete the function according to your cancel icon place
-bool IsCancel(int x, int y)
+bool Input:: IsCancel(int x, int y) const
 {
 
 	if (y >= 0 && y < UI.ToolBarHeight)
 	{
 		int ClickedItemOrder = (x / UI.MenuItemWidth);
-
+		if(ClickedItemOrder==ITM_CANCEL)
 		return true;
 	}
 	return false;
