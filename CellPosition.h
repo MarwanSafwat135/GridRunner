@@ -17,7 +17,7 @@ public:
 		
 		
 	//new
-	CellPosition(int x, int y);
+	//CellPosition(int x, int y);
 	//
 	//new
 	CellPosition(const CellPosition& other);

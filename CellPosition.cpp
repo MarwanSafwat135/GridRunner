@@ -16,18 +16,18 @@ CellPosition::CellPosition (int v, int h)
 	SetHCell(h);
 }
 //new
-CellPosition::CellPosition(int x, int y)
-{
-
-	if (y >= UI.ToolBarHeight && y <= (UI.height - UI.StatusBarHeight))
-	{
-		int v = (y - UI.ToolBarHeight) / UI.CellHeight;
-		int h = x / UI.CellWidth;
-
-		SetVCell(v);
-		SetHCell(h);
-	}
-}
+//CellPosition::CellPosition(int x, int y)
+//{
+//
+//	if (y >= UI.ToolBarHeight && y <= (UI.height - UI.StatusBarHeight))
+//	{
+//		int v = (y - UI.ToolBarHeight) / UI.CellHeight;
+//		int h = x / UI.CellWidth;
+//
+//		SetVCell(v);
+//		SetHCell(h);
+//	}
+//}
 //new
 CellPosition::CellPosition(const CellPosition& other)
 {
