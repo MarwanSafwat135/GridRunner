@@ -7,6 +7,8 @@ public:
 
 	void Execute();
 
+	void ReadActionParameters();
+
 	~NewGame(); //Destructor
 
 };

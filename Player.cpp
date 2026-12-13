@@ -29,7 +29,11 @@ Cell* Player::GetCell() const
 
 void Player::SetWallet(int wallet)
 {
-	this->wallet = wallet;
+	if (wallet >= 0)
+	{
+		this->wallet = wallet;
+	}
+	else this->wallet = 0;
 	// Make any needed validations
 }
 
@@ -106,7 +110,7 @@ void Player::Move(Grid* pGrid, int diceNumber)
 {
 	if (num_of_turns_canceled >= 4) {
 		counter_for_30_coins_wallet_rule ++;
-		if (counter_for_30_coins_wallet_rule % 4 == 0 || (num_of_turns_canceled - 4) == 0) {
+		if ((counter_for_30_coins_wallet_rule-1) % 4 == 0) {
 			SetWallet(GetWallet() + 30);
 		}
 	}

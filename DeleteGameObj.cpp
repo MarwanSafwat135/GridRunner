@@ -1,9 +1,13 @@
 #include "DeleteGameObj.h"
 #include "Grid.h"
+#include "Elevator.h"
 
 DeleteGameObj :: DeleteGameObj(ApplicationManager *pApp) : Action(pApp)
 {
 	canceled = false;
+	pGrid = pManager->GetGrid();
+	pOut = pGrid->GetOutput();
+	pIn = pGrid->GetInput();
 }
 
 DeleteGameObj :: ~DeleteGameObj()
@@ -11,20 +15,10 @@ DeleteGameObj :: ~DeleteGameObj()
 }
 
 
-//void DeleteGameObj :: CancelAction()
-//{
-//	Grid* pGrid = pManager->GetGrid();
-//	Output* pOut = pGrid->GetOutput();
-//	pOut->ClearStatusBar();
-//}
 
 
 void DeleteGameObj :: ReadActionParameters()
 {
-	Grid* pGrid = pManager->GetGrid();
-	Output* pOut = pGrid->GetOutput();
-	Input* pIn = pGrid->GetInput();
-
 	pOut->PrintMessage("Click on the cell where you want to delete the object from...");
 	bool valid = false;
 	while (!valid)
@@ -33,7 +27,7 @@ void DeleteGameObj :: ReadActionParameters()
 		pIn->GetPointClicked(x, y);
 		if (pIn->IsCancel(x, y))
 		{
-			CancelAction();
+			Action :: CancelAction();
 			canceled = true;
 			return;
 		}
@@ -53,16 +47,48 @@ void DeleteGameObj :: ReadActionParameters()
 	}
 }
 
+
+void DeleteGameObj::delete_card(CellPosition pos)
+{
+	if (pGrid->HasCard(pos))
+	{
+		pGrid->RemoveObjectFromCell(pos);
+	}
+	else return;
+}
+
+void DeleteGameObj::delete_elevator(CellPosition pos)
+{
+	Elevator* e1 = pGrid->HasElevator(pos);
+	if (e1 == nullptr)
+		return;
+
+	int count = e1->getActualNumofConnectedElevators();
+	const Cell**  targets = e1->getTargetElevatorsCells();
+
+	for (int i = 0; i < count; i++)
+	{
+		if (targets[i] != nullptr)
+		{
+			pGrid->RemoveObjectFromCell(targets[i]->GetCellPosition());
+		}
+	}
+
+	pGrid->RemoveObjectFromCell(pos);
+}
+
+
 void DeleteGameObj :: Execute()
 {
-	Grid* pGrid = pManager->GetGrid();
-
 	ReadActionParameters();
 	if (canceled) {
 		canceled = false;
+		pOut->ClearStatusBar();
 		return;
 	}
-	pGrid->RemoveObjectFromCell(position);
+	delete_card(position);
+	delete_elevator(position);
 	pGrid->UpdateInterface();
+	pOut->ClearStatusBar();
 
 }

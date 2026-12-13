@@ -8,6 +8,7 @@
 #include "CardFour.h"
 #include "CardFive.h"
 #include "CardSix.h"
+#include "Elevator.h"
 
 
 #include <fstream>
@@ -82,9 +83,61 @@ void OpenGrid :: Build_Grid(ifstream& infile)
 	if (infile.is_open())
 	{
 		infile >> number_of_elevators;
-		for (int i = 0; i < number_of_elevators; i++)
+		if (number_of_elevators > 0)
 		{
+			// Temporary dynamic arrays to store created elevators and their connection data
+			Elevator** elevators = new Elevator * [number_of_elevators];
+			Cell** elevCells = new Cell * [number_of_elevators];
+			int* elevCellNums = new int[number_of_elevators];
+			int* numConnected = new int[number_of_elevators];
+			int** targets = new int* [number_of_elevators];
 
+			// Read all elevators from file, create them, and add them to the grid first
+			for (int i = 0; i < number_of_elevators; i++)
+			{
+				infile >> Cell_num >> numConnected[i];
+				elevCellNums[i] = Cell_num;
+
+				// Read the cell numbers of all target elevators connected to this elevator
+				targets[i] = new int[numConnected[i]];
+				for (int j = 0; j < numConnected[i]; j++)
+				{
+					infile >> targets[i][j];
+				}
+
+				// Create the elevator object and place it in its cell on the grid
+				CellPosition elevPosition(Cell_num);
+				elevators[i] = new Elevator(elevPosition);
+				elevCells[i] = pGrid->AddObjectToCell(elevators[i]);
+			}
+
+			// Link each elevator to its connected target elevator cells
+			for (int i = 0; i < number_of_elevators; i++)
+			{
+				for (int j = 0; j < numConnected[i]; j++)
+				{
+					// Find the cell pointer matching each target cell number
+					for (int k = 0; k < number_of_elevators; k++)
+					{
+						if (elevCellNums[k] == targets[i][j])
+						{
+							elevators[i]->AddTargetElevatorCell(elevCells[k]);
+							break;
+						}
+					}
+				}
+			}
+
+			// Deallocate all temporary dynamic arrays to prevent memory leaks
+			for (int i = 0; i < number_of_elevators; i++)
+			{
+				delete[] targets[i];
+			}
+			delete[] targets;
+			delete[] numConnected;
+			delete[] elevCellNums;
+			delete[] elevCells;
+			delete[] elevators;
 		}
 
 		infile >> number_of_cards;

@@ -121,6 +121,7 @@ void CellPosition::AddCellNum(int addedNum)
 	{
 		newnum = 99;
 	}
+	if (newnum < 1) newnum = 1;
 
 	*this = GetCellPositionFromNum(newnum);
 

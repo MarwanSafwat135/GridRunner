@@ -11,6 +11,10 @@ NewGame :: ~NewGame()
 {
 }
 
+void NewGame::ReadActionParameters()
+{
+}
+
 void NewGame::Execute() {
 	Grid* pGrid = pManager->GetGrid();
 	Player* pPlayer;
