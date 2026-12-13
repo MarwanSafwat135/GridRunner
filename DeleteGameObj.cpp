@@ -11,12 +11,12 @@ DeleteGameObj :: ~DeleteGameObj()
 }
 
 
-void DeleteGameObj :: CancelAction()
-{
-	Grid* pGrid = pManager->GetGrid();
-	Output* pOut = pGrid->GetOutput();
-	pOut->ClearStatusBar();
-}
+//void DeleteGameObj :: CancelAction()
+//{
+//	Grid* pGrid = pManager->GetGrid();
+//	Output* pOut = pGrid->GetOutput();
+//	pOut->ClearStatusBar();
+//}
 
 
 void DeleteGameObj :: ReadActionParameters()

@@ -6,8 +6,10 @@ Player::Player(Cell * pCell, int playerNum) : stepCount(0), wallet(100), playerN
 {
 	this->pCell = pCell;
 	this->turnCount = 0;
-	this->num_of_turns_banned = 0;
-	this->turncount_afterbanned = 0;
+	this->num_of_turns_canceled = 0;
+	this->turns_banned = 0;
+	this->num_banned = 0;
+	this->counter_for_30_coins_wallet_rule = 0;
 	this->get_banned = false;
 
 	// Make all the needed initialization or validations
@@ -46,22 +48,18 @@ int Player::GetPlayernum() const
 	return playerNum;
 }
 
-//void Player :: setTurnCount(int turn)
-//{
-//	this->turnCount = turn;
-//}
-//void Player:: setstepCount(int step)
-//{
-//	this->stepCount = step;
-//}
-//void Player::setnum_of_turns_banned(int turns_banned)
-//{
-//	this->num_of_turns_banned = turns_banned;
-//}
-//void Player:: setturncount_afterbanned(int turns_count)
-//{
-//	this->turncount_afterbanned = turns_count;
-//}
+void Player ::IncreamentStep(int steps)
+{
+	if (steps >= 0)
+	this->stepCount += steps;
+	else if (steps < 0)
+		this->stepCount -= steps;
+}
+
+int Player :: GetStep() const
+{
+	return stepCount;
+}
 
 
 void Player :: set_data_default()
@@ -69,8 +67,10 @@ void Player :: set_data_default()
 	this->SetWallet(100);
 	this->stepCount = 0;
 	this->turnCount = 0;
-	this->num_of_turns_banned = 0;
-	this->turncount_afterbanned = 0;
+	this->num_of_turns_canceled = 0;
+	this->turns_banned = 0;
+	this->num_banned = 0;
+	this->counter_for_30_coins_wallet_rule = 0;
 	this->get_banned = false;
 }
 
@@ -94,8 +94,9 @@ void Player::ClearDrawing(Output* pOut) const
 	pOut->DrawPlayer(pCell->GetCellPosition(), playerNum, cellColor);
 }
 
-bool Player::BannedTurns() {
+bool Player::BannedTurns(int turns) {
 	get_banned = true;
+	num_banned = turns;
 	return get_banned;
 }
 
@@ -103,11 +104,10 @@ bool Player::BannedTurns() {
 
 void Player::Move(Grid* pGrid, int diceNumber)
 {
-	if (num_of_turns_banned >= 4) {
-		turncount_afterbanned++;
-		if (turncount_afterbanned == 4) {
+	if (num_of_turns_canceled >= 4) {
+		counter_for_30_coins_wallet_rule ++;
+		if (counter_for_30_coins_wallet_rule % 4 == 0 || (num_of_turns_canceled - 4) == 0) {
 			SetWallet(GetWallet() + 30);
-			turncount_afterbanned = 0;
 		}
 	}
 	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
@@ -123,17 +123,26 @@ void Player::Move(Grid* pGrid, int diceNumber)
 	if (turnCount == 4) {
 		turnCount = 0;
 		SetWallet(GetWallet() + diceNumber * 10);
+		pGrid->PrintErrorMessage(to_string(diceNumber * 10) + "coins have been added to your wallet, click to continue...");
 		return;
 	}
 
 	if (get_banned) {
-		num_of_turns_banned++;
-		if (num_of_turns_banned % 2 == 0) {
+		num_of_turns_canceled++;
+		turns_banned++;
+		if (turns_banned == num_banned) {
 			get_banned = false;
+			turns_banned = 0;
 		}
+		pGrid->PrintErrorMessage("Your banned from moving this turn, can't move...");
 		return;
 	}
 
+	if (GetWallet() == 0) {
+		pGrid->PrintErrorMessage("Your Wallet has ZERO coins, can't move...");
+		num_of_turns_canceled++;
+		return;
+	}
 
 	// 3- Set the justRolledDiceNum with the passed diceNumber
 	justRolledDiceNum = diceNumber;
@@ -149,6 +158,8 @@ void Player::Move(Grid* pGrid, int diceNumber)
 		pCell->GetGameObject()->Apply(pGrid,this);
 	}
 
+	IncreamentStep(justRolledDiceNum);
+
 	// 7- Check if the player reached the end cell of the whole game, and if yes, Set end game with true: pGrid->SetEndGame(true)
 	if (pCell->GetCellPosition().GetCellNum() == 99) {
 		pGrid->SetEndGame(true);
@@ -159,5 +170,6 @@ void Player::AppendPlayerInfo(string & playersInfo) const
 {
 	playersInfo += "P" + to_string(playerNum) + "(" ;
 	playersInfo += to_string(wallet) + ", ";
-	playersInfo += to_string(turnCount) + ")";
+	playersInfo += to_string(turnCount) + ", ";
+	playersInfo += to_string(stepCount) + ")";
 }

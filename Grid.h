@@ -56,6 +56,9 @@ public:
     Card* HasCard(const CellPosition& pos) const;           // Checks if CellPosition has a Card. Returns pointer if Card, or NULL if not
     Elevator* GetNextElevator(const CellPosition& position); // Gets a Pointer to the first elevator after the passed "position"
 
+    int number_of_game_obj(ObjectType ObT); //count the number of elevators or the numbers of cards depending on the argument passed
+
+
     // File Persistence Delegation (No encapsulation breach)
     void SaveAll(ofstream & OutFile, ObjectType ObT) ;
 

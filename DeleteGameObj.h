@@ -11,7 +11,7 @@ public:
 
 	void Execute();
 
-	void CancelAction();
+	//void CancelAction();
 
 	~DeleteGameObj();
 

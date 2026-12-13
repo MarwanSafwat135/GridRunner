@@ -28,6 +28,6 @@ void NewGame::Execute() {
 		if (pGrid->GetCurrentPlayer()->GetPlayernum() == 0) break;
 		pGrid->AdvanceCurrentPlayer();
 	}
-	
+	pGrid->SetEndGame(false);
 	 pGrid->UpdateInterface();
 }
