@@ -4,6 +4,7 @@
 // Actions Includes
 #include "AddElevatorAction.h"
 #include "AddCardAction.h"
+#include "EditCardAction.h"
 
 
 ApplicationManager::ApplicationManager()
@@ -63,6 +64,10 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 
     case TO_DESIGN_MODE:
         pOut->CreateDesignModeToolBar();
+        break;
+
+    case EDIT_CARD:
+        pAct = new EditCardAction(this);
         break;
 
     case EXIT:
