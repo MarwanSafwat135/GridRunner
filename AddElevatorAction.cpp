@@ -164,5 +164,5 @@ void AddElevatorAction::CancelAction()
     actualNumberOftargetPositions = 0;
     startPos.SetVCell(-1);
     startPos.SetHCell(-1);
-    pManager->GetGrid()->GetOutput()->ClearStatusBar();
+    Action::CancelAction();
 }
