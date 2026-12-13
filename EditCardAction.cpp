@@ -1,0 +1,81 @@
+#include "EditCardAction.h"
+
+#include "Input.h"
+#include "Output.h"
+#include "Grid.h"
+#include "Card.h"
+
+EditCardAction::EditCardAction(ApplicationManager* pApp) : Action(pApp)
+{
+}
+
+EditCardAction::~EditCardAction()
+{
+}
+
+void EditCardAction::CancelAction()
+{
+	cardPosition.SetVCell(-1);
+	cardPosition.SetHCell(-1);
+	Action::CancelAction();
+}
+
+void EditCardAction::ReadActionParameters()
+{
+	Grid* pGrid = pManager->GetGrid();
+	Output* pOut = pGrid->GetOutput();
+	Input* pIn = pGrid->GetInput();
+
+	pOut->PrintMessage("Click on the source to edit...");
+	int x = -1, y = -1;
+	pIn->GetPointClicked(x, y);
+
+	if (pIn->IsCancel(x, y))
+	{
+		CancelAction();
+		return;
+	}
+
+	CellPosition pos(x, y);
+	if (!pos.IsValidCell())
+	{
+		pGrid->PrintErrorMessage("Error: Invalid cell! Click to continue ...");
+		CancelAction();
+		return;
+	}
+
+	Card* pCard = pGrid->HasCard(pos);
+	if (!pCard)
+	{
+		pGrid->PrintErrorMessage("Error: Selected cell does not contain a card! Click to continue ...");
+		CancelAction();
+		return;
+	}
+
+	int cardNum = pCard->GetCardNumber();
+	if (cardNum == 3 || cardNum == 4)
+	{
+		pGrid->PrintErrorMessage("Error: Card " + to_string(cardNum) + " has no parameters to edit! Click to continue ...");
+		CancelAction();
+		return;
+	}
+
+	cardPosition = pos;
+	pOut->ClearStatusBar();
+}
+
+void EditCardAction::Execute()
+{
+	ReadActionParameters();
+
+	if (!cardPosition.IsValidCell())
+		return;
+
+	Grid* pGrid = pManager->GetGrid();
+	Card* pCard = pGrid->HasCard(cardPosition);
+
+	if (pCard)
+	{
+		pCard->ReadCardParameters(pGrid);
+	}
+}
