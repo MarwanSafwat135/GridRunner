@@ -49,7 +49,13 @@ Cell* Grid::AddObjectToCell(GameObject * pNewObject)
     pNewObject->SetCell(CellList[pos.VCell()][pos.HCell()]);
     return CellList[pos.VCell()][pos.HCell()];
 }
+GameObject* Grid::GetGameObject(const CellPosition& pos) const
+{
+    if (!pos.IsValidCell())
+        return nullptr;
 
+    return CellList[pos.VCell()][pos.HCell()]->GetGameObject();
+}
 void Grid::RemoveObjectFromCell(const CellPosition & pos)
 {
     if (pos.IsValidCell())
