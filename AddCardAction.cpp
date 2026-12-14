@@ -9,6 +9,10 @@
 #include "CardFour.h"
 #include "CardFive.h"
 #include "CardSix.h"
+#include "CardSeven.h"
+#include "CardEight.h"
+#include "CardNine.h"
+#include "CardTen.h"
 
 AddCardAction::AddCardAction(ApplicationManager* pApp) : Action(pApp)
 {
@@ -73,10 +77,10 @@ void AddCardAction::ReadActionParameters()
 		return;
 
 	// 3- Read a correct "cardNumber" parameter and set its data member
-	pOut->PrintMessage("Enter card number from 1 to 6...");
+	pOut->PrintMessage("Enter card number from 1 to 10...");
 	int cardnum = pIn->GetInteger(pOut);
-	while (!(cardnum >= 1 && cardnum <= 6)) {
-		pOut->PrintMessage("Invalid Number! Enter a valid number from 1 to 6...");
+	while (!(cardnum >= 1 && cardnum <= 10)) {
+		pOut->PrintMessage("Invalid Number! Enter a valid number from 1 to 10...");
 		cardnum = pIn->GetInteger(pOut);
 	}
 	cardNumber = cardnum;
@@ -121,7 +125,18 @@ void AddCardAction::Execute()
 	case 6:
 		pCard = new CardSix(cardPosition);
 		break;
-
+	case 7:
+		pCard = new CardSeven(cardPosition);
+		break;
+	case 8:
+		pCard = new CardEight(cardPosition);
+		break;
+	case 9:
+		pCard = new CardNine(cardPosition);
+		break;
+	case 10:
+		pCard = new CardTen(cardPosition);
+		break;
 	}
 
 	// 3- if pCard is correctly set in the switch case (i.e. if pCard is pointing to an object -- NOT NULL)
