@@ -141,7 +141,7 @@ void AddCardAction::Execute()
 }
 void AddCardAction::CancelAction()
 {
-	cardNumber = 0;
+	cardNumber = -1;
 	cardPosition.SetVCell(-1);
 	cardPosition.SetHCell(-1);
 	Action::CancelAction();
