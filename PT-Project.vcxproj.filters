@@ -214,6 +214,9 @@
     <ClCompile Include="OpenGrid.cpp">
       <Filter>Actions</Filter>
     </ClCompile>
+    <ClCompile Include="input_dice_value.cpp">
+      <Filter>Actions</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMUgraphicsLib\auxil.h">
@@ -355,6 +358,9 @@
       <Filter>Actions</Filter>
     </ClInclude>
     <ClInclude Include="OpenGrid.h">
+      <Filter>Actions</Filter>
+    </ClInclude>
+    <ClInclude Include="input_dice_value.h">
       <Filter>Actions</Filter>
     </ClInclude>
   </ItemGroup>

@@ -183,6 +183,7 @@
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="Grid.cpp" />
     <ClCompile Include="Input.cpp" />
+    <ClCompile Include="input_dice_value.cpp" />
     <ClCompile Include="NewGame.cpp" />
     <ClCompile Include="OpenGrid.cpp" />
     <ClCompile Include="Output.cpp" />
@@ -232,6 +233,7 @@
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="Grid.h" />
     <ClInclude Include="Input.h" />
+    <ClInclude Include="input_dice_value.h" />
     <ClInclude Include="NewGame.h" />
     <ClInclude Include="OpenGrid.h" />
     <ClInclude Include="Output.h" />
