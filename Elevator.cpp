@@ -1,6 +1,7 @@
 #include "Elevator.h"
 #include "Player.h"
 #include <cstdlib>
+#include <fstream>
 
 Elevator::Elevator(const CellPosition& elevatorPos)
     : GameObject(elevatorPos)
@@ -95,11 +96,39 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
 }
 void Elevator::Save(ofstream& OutFile)
 {
+    if (gameObjectCell == nullptr)
+        return;
 
+    int startCellNum = gameObjectCell->GetCellPosition().GetCellNum();
+    OutFile << startCellNum << " " << actualNumofConnectedElevators;
+
+    for (int i = 0; i < actualNumofConnectedElevators; i++)
+    {
+        if (targetElevatorsCells[i] != nullptr)
+        {
+            OutFile << " " << targetElevatorsCells[i]->GetCellPosition().GetCellNum();
+        }
+    }
+
+    OutFile << endl;
 }
 void Elevator::Load(ifstream& InFile)
 {
+
+    int startCellNum;
+    int numConnected;
+
+    InFile >> startCellNum >> numConnected;
+
+    for (int i = 0; i < numConnected; i++)
+    {
+        int targetCellNum;
+        InFile >> targetCellNum;
+
+    }
+
 }
+
 int Elevator::getActualNumofConnectedElevators() const
 {
     return actualNumofConnectedElevators;
