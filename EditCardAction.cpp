@@ -53,7 +53,7 @@ void EditCardAction::ReadActionParameters()
 	}
 
 	int cardNum = pCard->GetCardNumber();
-	if (cardNum == 3 || cardNum == 4)
+	if (cardNum == 3 || cardNum == 4 || cardNum == 7 || cardNum == 8 || cardNum == 9 || cardNum == 10)
 	{
 		pGrid->PrintErrorMessage("Error: Card " + to_string(cardNum) + " has no parameters to edit! Click to continue ...");
 		CancelAction();

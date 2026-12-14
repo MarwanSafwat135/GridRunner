@@ -32,7 +32,7 @@ public:
 
     // Adding/Removing GameObjects
     Cell* AddObjectToCell(GameObject * pNewObject);
-    void RemoveObjectFromCell(const CellPosition & pos);
+    void RemoveObjectFromCell(const CellPosition& pos, bool deleteObj = true);
     void UpdatePlayerCell(Player * player, const CellPosition & newPosition);
     
     // Setters & Getters

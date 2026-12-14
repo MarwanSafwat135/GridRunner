@@ -16,6 +16,7 @@ public:
 	void SetCardNumber(int cardnum);
 
 	virtual void Draw(Output* pOut) const override;
+	virtual Card* Clone() const = 0; //for copy action
 
 	virtual ~Card();
 	virtual void ReadCardParameters(Grid* pGrid);

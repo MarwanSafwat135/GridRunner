@@ -52,6 +52,11 @@ void CardEight::Apply(Grid* pGrid, Player* pPlayer)
 	}
 }
 
+Card* CardEight::Clone() const
+{
+	return new CardEight(*this);
+}
+
 void CardEight::Save(ofstream& OutFile)
 {
 	OutFile << cardNumber << " " << position.GetCellNum() << endl;

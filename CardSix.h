@@ -14,4 +14,5 @@ public:
 
     virtual void Save(ofstream& OutFile) override;
     virtual void Load(ifstream& InFile) override;
+    virtual Card* Clone() const override;
 };

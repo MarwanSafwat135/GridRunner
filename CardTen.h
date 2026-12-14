@@ -13,5 +13,6 @@ public:
     virtual void Load(ifstream& InFile) override;
 
     void Calculate_average(Grid* pGrid, Player* pPlayer);
+    virtual Card* Clone() const override;
 };
 
