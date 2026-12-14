@@ -65,7 +65,7 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
     // == Here are some guideline steps (numbered below) to implement this function ==
     
     // 1- Print a message "You have reached a Elevator. Click to continue ..." and wait mouse click
-    pOut->PrintMessage("You have reached a Elevator. Click to continue ...");
+    pOut->PrintMessage("You have reached an Elevator. Click to continue ...");
     int x, y; 
     pIn->GetPointClicked(x, y);
     if (actualNumofConnectedElevators <= 0) 
