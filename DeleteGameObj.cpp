@@ -64,7 +64,7 @@ void DeleteGameObj::delete_elevator(CellPosition pos)
 		return;
 
 	int count = e1->getActualNumofConnectedElevators();
-	const Cell**  targets = e1->getTargetElevatorsCells();
+	const Cell* const* targets = e1->getTargetElevatorsCells();
 
 	for (int i = 0; i < count; i++)
 	{

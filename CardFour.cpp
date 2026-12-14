@@ -8,7 +8,7 @@ CardFour::~CardFour()
 {
 }
 
-void CardFour::Apply(Grid* pGrid)
+void CardFour::Apply(Grid* pGrid, Player* pPlayer)
 {
 	pGrid->PrintErrorMessage("You have reached Card 4. Click to continue ...");
 	pGrid->AdvanceCurrentPlayer();
