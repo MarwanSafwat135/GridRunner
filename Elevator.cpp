@@ -132,7 +132,7 @@ int Elevator::getActualNumofConnectedElevators() const
     return actualNumofConnectedElevators;
 }
 
-const Cell** Elevator::getTargetElevatorsCells() const
+const Cell* const* Elevator::getTargetElevatorsCells() const
 {
     return targetElevatorsCells;
 }

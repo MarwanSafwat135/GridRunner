@@ -11,7 +11,9 @@ CardFour::~CardFour()
 void CardFour::Apply(Grid* pGrid, Player* pPlayer)
 {
 	pGrid->PrintErrorMessage("You have reached Card 4. Click to continue ...");
-	pPlayer->ExtraTurns();
+	pGrid->AdvanceCurrentPlayer();
+	pGrid->AdvanceCurrentPlayer();
+	pGrid->AdvanceCurrentPlayer();
 	pGrid->PrintErrorMessage("Card 4 executed: You get an immediate additional turn.");
 }
 

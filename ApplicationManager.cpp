@@ -5,7 +5,12 @@
 #include "AddElevatorAction.h"
 #include "AddCardAction.h"
 #include "EditCardAction.h"
-
+#include "DeleteGameObj.h"
+#include "NewGame.h"
+#include "SaveGrid.h"
+#include "OpenGrid.h"
+#include "RollDiceAction.h"
+#include "input_dice_value.h"
 
 ApplicationManager::ApplicationManager()
 {
@@ -58,16 +63,47 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         pAct = new AddCardAction(this);
         break;
     case TO_PLAY_MODE:
+    {
         pOut->CreatePlayModeToolBar();
-        pGrid->SetClipboard(NULL);
         break;
-
+    }
     case TO_DESIGN_MODE:
+    {
         pOut->CreateDesignModeToolBar();
+        NewGame* new1 = new NewGame(this);
+        new1->Execute();
+        pGrid->SetClipboard(NULL);
+        delete new1;
+        new1 = nullptr;
         break;
+    }
 
     case EDIT_CARD:
         pAct = new EditCardAction(this);
+        break;
+    
+    case DELETE_GAME_OBJECT:
+        pAct = new DeleteGameObj(this);
+        break;
+
+    case NEW_GAME :
+        pAct = new NewGame(this);
+        break;
+
+    case SAVE_GRID :
+        pAct = new SaveGrid(this);
+        break;
+
+    case OPEN_GRID :
+        pAct = new OpenGrid(this);
+        break;
+
+    case ROLL_DICE:
+        pAct = new RollDiceAction(this);
+        break;
+
+    case INPUT_DICE_VALUE :
+        pAct = new input_dice_value(this);
         break;
 
     case EXIT:
