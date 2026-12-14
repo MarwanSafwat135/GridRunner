@@ -30,6 +30,12 @@ void CardSeven:: Apply(Grid* pGrid, Player* pPlayer)
 	pGrid->PrintErrorMessage("Card 7 executed: The current player and next player have swapped their position.");
 }
 
+
+Card* CardSeven::Clone() const
+{
+	return new CardSeven(*this);
+}
+
 void CardSeven::Save(ofstream& OutFile)
 {
 	OutFile << cardNumber << " " << position.GetCellNum() << endl;

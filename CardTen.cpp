@@ -54,6 +54,10 @@ void CardTen :: Apply(Grid* pGrid, Player* pPlayer)
 	pGrid->PrintErrorMessage("Card 10 executed: all other players have the same amount of coins equals to the average!");
 }
 
+Card* CardTen::Clone() const
+{
+	return new CardTen(*this);
+}
 
 void CardTen::Save(ofstream& OutFile)
 {

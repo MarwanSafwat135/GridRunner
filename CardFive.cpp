@@ -34,6 +34,11 @@ void CardFive::Apply(Grid* pGrid, Player* pPlayer)
     pGrid->PrintErrorMessage("Card 5 executed: Moved " + to_string(stepcount) + " steps forward.");
 }
 
+Card* CardFive::Clone() const
+{
+    return new CardFive(*this);
+}
+
 void CardFive::Save(ofstream& OutFile)
 {
     OutFile << cardNumber << " " << position.GetCellNum() << " " << stepcount << endl;

@@ -1,10 +1,14 @@
 #include "ApplicationManager.h"
 #include "Grid.h"
-
+#include "GameObject.h"
+#include "Card.h"
 // Actions Includes
 #include "AddElevatorAction.h"
 #include "AddCardAction.h"
 #include "EditCardAction.h"
+#include "CopyCardAction.h"
+#include "CutCardAction.h"
+#include "PasteCardAction.h"
 #include "DeleteGameObj.h"
 #include "NewGame.h"
 #include "SaveGrid.h"
@@ -52,6 +56,14 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 {
     Action* pAct = NULL;
 
+    if (pGrid->GetClipboard() != nullptr && ActType != PASTE_CARD)
+    {
+        pGrid->GetOutput()->ClearStatusBar();
+        pGrid->AddObjectToCell(pGrid->GetClipboard());
+        pGrid->SetClipboard(nullptr);
+        pGrid->UpdateInterface();
+    }
+
     //TODO: Add a case for EACH Action type in the Design mode or Play mode, Do not add the "Cancel" action
     switch (ActType)
     {
@@ -82,6 +94,18 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
         pAct = new EditCardAction(this);
         break;
     
+    case COPY_CARD:
+        pAct = new CopyCardAction(this);
+        break;
+
+    case CUT_CARD:
+        pAct = new CutCardAction(this);
+        break;
+
+    case PASTE_CARD:
+        pAct = new PasteCardAction(this);
+        break;
+
     case DELETE_GAME_OBJECT:
         pAct = new DeleteGameObj(this);
         break;

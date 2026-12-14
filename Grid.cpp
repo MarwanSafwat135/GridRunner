@@ -39,6 +39,11 @@ Grid::~Grid()
     {
         delete PlayerList[i];
     }
+
+    if (Clipboard != nullptr)
+    {
+        delete Clipboard;
+    }
 }
 
 Cell* Grid::AddObjectToCell(GameObject * pNewObject)
@@ -56,11 +61,14 @@ GameObject* Grid::GetGameObject(const CellPosition& pos) const
 
     return CellList[pos.VCell()][pos.HCell()]->GetGameObject();
 }
-void Grid::RemoveObjectFromCell(const CellPosition & pos)
+void Grid::RemoveObjectFromCell(const CellPosition& pos, bool deleteObj)
 {
     if (pos.IsValidCell())
     {
-        delete CellList[pos.VCell()][pos.HCell()]->GetGameObject();
+        if (deleteObj)
+        {
+            delete CellList[pos.VCell()][pos.HCell()]->GetGameObject();
+        }
         CellList[pos.VCell()][pos.HCell()]->SetGameObject(NULL);
     }
 }
