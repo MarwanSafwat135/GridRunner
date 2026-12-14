@@ -8,7 +8,7 @@ public:
     virtual ~CardFour();
 
 
-    virtual void Apply(Grid* pGrid, Player* pPlayer) override;
+    virtual void Apply(Grid* pGrid);
 
     virtual void Save(ofstream& OutFile) override;
     virtual void Load(ifstream& InFile) override;
