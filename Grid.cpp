@@ -60,6 +60,7 @@ void Grid::RemoveObjectFromCell(const CellPosition & pos)
 {
     if (pos.IsValidCell())
     {
+        delete CellList[pos.VCell()][pos.HCell()]->GetGameObject();
         CellList[pos.VCell()][pos.HCell()]->SetGameObject(NULL);
     }
 }
@@ -81,6 +82,19 @@ Card* Grid::GetClipboard() const { return Clipboard; }
 void Grid::SetEndGame(bool endGame) { this->endGame = endGame; }
 bool Grid::GetEndGame() const { return endGame; }
 
+
+Elevator* Grid::HasElevator(const CellPosition& pos) const
+{
+    GameObject * pGameObject = CellList[pos.VCell()][pos.HCell()]->GetGameObject();
+    return dynamic_cast<Elevator*>(pGameObject);
+}
+
+Card* Grid::HasCard(const CellPosition& pos) const
+{
+    GameObject* pGameObject = CellList[pos.VCell()][pos.HCell()]->GetGameObject();
+    return dynamic_cast<Card*>(pGameObject);
+}
+
 void Grid::AdvanceCurrentPlayer()
 {
     currPlayerNumber = (currPlayerNumber + 1) % MaxPlayerCount;
@@ -91,6 +105,39 @@ Player* Grid::GetCurrentPlayer() const
     return PlayerList[currPlayerNumber];
 }
 
+int Grid::number_of_game_obj(ObjectType ObT)
+{
+    int count = 0;
+    if (ObT == ELEVATOR)
+    {
+        CellPosition pos(12);
+        for (int i = 12; i < 89; i++)
+        {
+            if (HasElevator(pos))
+            {
+                count++;
+            }
+            pos.AddCellNum(1);
+        }
+    }
+
+    else if (ObT == CARD)
+    {
+        CellPosition pos(2);
+        for (int i = 2; i < 99; i++)
+        {
+            if (HasCard(pos))
+            {
+                count++;
+            }
+            pos.AddCellNum(1);
+        }
+    }
+
+    return count;
+}
+
+
 void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
 {
     for (int i = NumVerticalCells - 1; i >= 0; i--)
@@ -100,21 +147,26 @@ void Grid::SaveAll(ofstream & OutFile, ObjectType ObT)
             switch (ObT)
             {
             case ELEVATOR:
+            {
                 Elevator* pObj = dynamic_cast<Elevator*>(CellList[i][j]->GetGameObject());
                 if (pObj)
                 {
                     pObj->Save(OutFile);
                 }
                 break;
+            }
             case CARD:
+            {
                 Card* pObj = dynamic_cast<Card*>(CellList[i][j]->GetGameObject());
                 if (pObj)
                 {
                     pObj->Save(OutFile);
                 }
                 break;
+            }
             default:
                 break;
+            
             }
         }
     }

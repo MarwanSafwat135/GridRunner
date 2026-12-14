@@ -7,27 +7,25 @@ CellPosition::CellPosition ()
 	hCell = -1; 
 }
 
-CellPosition::CellPosition (int v, int h)
-{ 
-	vCell = -1; 
-	hCell = -1; 
+CellPosition::CellPosition(int a, int b)
+{
+	vCell = -1;
+	hCell = -1;
 
-	SetVCell(v);
-	SetHCell(h);
+	if (b >= UI.ToolBarHeight && b <= (UI.height - UI.StatusBarHeight))
+	{
+		int v = (b - UI.ToolBarHeight) / UI.CellHeight;
+		int h = a / UI.CellWidth;
+
+		SetVCell(v);
+		SetHCell(h);
+	}
+	else if(a >= 0 && a <= 8 && b>= 0 && b <= 10 )
+	{
+		SetVCell(a);
+		SetHCell(b);
+	}
 }
-//new
-//CellPosition::CellPosition(int x, int y)
-//{
-//
-//	if (y >= UI.ToolBarHeight && y <= (UI.height - UI.StatusBarHeight))
-//	{
-//		int v = (y - UI.ToolBarHeight) / UI.CellHeight;
-//		int h = x / UI.CellWidth;
-//
-//		SetVCell(v);
-//		SetHCell(h);
-//	}
-//}
 //new
 CellPosition::CellPosition(const CellPosition& other)
 {
@@ -118,8 +116,14 @@ void CellPosition::AddCellNum(int addedNum)
 {
 	int newnum = GetCellNum() + addedNum;
 
-	*this = GetCellPositionFromNum(newnum);
 
+	if ((GetCellNum() + addedNum) > 99)
+	{
+		newnum = 99;
+	}
+	if (newnum < 1) newnum = 1;
+
+	*this = GetCellPositionFromNum(newnum);
 
 
 }

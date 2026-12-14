@@ -33,4 +33,10 @@ enum ActionType // Supported user actions
 	STATUS 			// Status Bar Click Area
 };
 
+enum ObjectType //supported object type
+{
+	ELEVATOR,
+	CARD
+};
+
 #endif
