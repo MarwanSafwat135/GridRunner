@@ -60,7 +60,6 @@ public:
 	                                                   // for example: P0(wallet, turnCount)
 
 	bool BannedTurns(int turns); // Sets the number of turns the player is banned from rolling the dice(From Card 3)
-	bool ExtraTurns(); // Sets the number of extra turns the player has to roll the dice(From Card 4)
 
 };
 
