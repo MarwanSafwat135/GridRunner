@@ -23,7 +23,7 @@ void CutCardAction::ReadActionParameters()
 	Grid* pGrid = pManager->GetGrid();
 	Input* pIn = pGrid->GetInput();
 	Output* pOut = pGrid->GetOutput();
-	pOut->PrintMessage("Click on the source cell. If you clicked on wrong cell, action will be canceled!");
+	pOut->PrintMessage("Cut Card selected. Click on the source cell. If you clicked on wrong cell, action will be canceled!");
 	int x = -1; int y = -1;
 	pIn->GetPointClicked(x, y);
 	if (pIn->IsCancel(x, y))
