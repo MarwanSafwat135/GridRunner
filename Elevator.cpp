@@ -2,7 +2,6 @@
 #include "Player.h"
 #include <cstdlib>
 #include <fstream>
-
 Elevator::Elevator(const CellPosition& elevatorPos)
     : GameObject(elevatorPos)
 {
@@ -114,19 +113,19 @@ void Elevator::Save(ofstream& OutFile)
 }
 void Elevator::Load(ifstream& InFile)
 {
+    
+        int startCellNum;
+        int numConnected;
 
-    int startCellNum;
-    int numConnected;
+        InFile >> startCellNum >> numConnected;
 
-    InFile >> startCellNum >> numConnected;
+        for (int i = 0; i < numConnected; i++)
+        {
+            int targetCellNum;
+            InFile >> targetCellNum;
 
-    for (int i = 0; i < numConnected; i++)
-    {
-        int targetCellNum;
-        InFile >> targetCellNum;
-
-    }
-
+        }
+    
 }
 
 int Elevator::getActualNumofConnectedElevators() const

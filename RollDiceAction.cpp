@@ -18,12 +18,14 @@ void RollDiceAction::Execute()
 {
 		
 	Grid* pGrid = pManager->GetGrid();
-	
+	if (pGrid->GetEndGame() && pGrid->GetCurrentPlayer()->GetPlayernum() == 0) {
+		pGrid->Win();
+		return;
+	}
 	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
 	// == Here are some guideline steps (numbered below) to implement this function ==
 	
 	// 1- Check if the Game is ended (Use the GetEndGame() function of pGrid), if yes, make the appropriate action
-	if (!pGrid->GetEndGame()) {
 		// -- If not ended, do the following --:
 
 		// 2- Generate a random number from 1 to 6 --> This step is done for you
@@ -35,8 +37,12 @@ void RollDiceAction::Execute()
 		pPlayer->Move(pGrid, diceNumber);
 		// 5- Advance the current player number of pGrid
 		pGrid->AdvanceCurrentPlayer();
-		
+
 		// NOTE: the above guidelines are the main ones but not a complete set (You may need to add more steps).
+	
+	if (pGrid->GetEndGame()) {
+		pGrid->Win();
+		return;
 	}
 }
 

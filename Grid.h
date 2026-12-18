@@ -71,6 +71,7 @@ public:
                                         //       and the cards/Elevators positions do NOT change already in Play Mode
 
     void PrintErrorMessage(string msg); // Prints an error message on statusbar, Waits for mouse click then clears statusbar
-                                        // We added this function once here because it is used many times by other classes
+    void Win()const;
+                                  // We added this function once here because it is used many times by other classes
     ~Grid(); // A destructor for any needed deallcations
 };
