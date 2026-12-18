@@ -233,3 +233,41 @@ void Grid::PrintErrorMessage(string msg)
     pIn->GetPointClicked(x, y);
     pOut->ClearStatusBar();
 }
+void Grid::Win ()const 
+{
+    Output* pOut = GetOutput();
+
+    if (!GetEndGame() || currPlayerNumber != 0)
+        return ;
+
+    int winnerIndex = -1; 
+
+    for (int i = 0; i < MaxPlayerCount; i++)
+    {
+        if (PlayerList[i]->GetCell()->GetCellPosition().GetCellNum() < 99)
+            continue;
+
+        if (winnerIndex == -1)
+        {
+            winnerIndex = i;
+        }
+        else if (PlayerList[i]->GetWallet() > PlayerList[winnerIndex]->GetWallet())
+        {
+            winnerIndex = i;
+        }
+        else if (PlayerList[i]->GetWallet() == PlayerList[winnerIndex]->GetWallet() &&
+            PlayerList[i]->GetStep() > PlayerList[winnerIndex]->GetStep())
+        {
+            winnerIndex = i;
+        }
+    }
+
+    if (winnerIndex != -1)
+    {
+       Input* pIn = GetInput();
+       pOut->PrintMessage("Player number " + to_string(PlayerList[winnerIndex]->GetPlayernum()) + " won! Click to continue...");
+       int x, y;
+       pIn->GetPointClicked(x, y);
+       pOut->ClearStatusBar();      
+    }  
+}
