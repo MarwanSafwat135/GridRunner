@@ -56,6 +56,8 @@ public:
 	                                            // and Applies the Game Object's effect (if any) of the end reached cell 
 	                                            // for example, if the end cell contains an elevator, take it
 	
+	void MoveSteps(Grid* pGrid, int steps);
+
 	void AppendPlayerInfo(string & playersInfo) const; // Appends player's info to the input string, 
 	                                                   // for example: P0(wallet, turnCount)
 
