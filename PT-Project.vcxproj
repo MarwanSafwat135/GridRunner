@@ -133,10 +133,14 @@
     <ClCompile Include="AddElevatorAction.cpp" />
     <ClCompile Include="ApplicationManager.cpp" />
     <ClCompile Include="Card.cpp" />
+    <ClCompile Include="CardEight.cpp" />
     <ClCompile Include="CardFive.cpp" />
     <ClCompile Include="CardFour.cpp" />
+    <ClCompile Include="CardNine.cpp" />
     <ClCompile Include="CardOne.cpp" />
+    <ClCompile Include="CardSeven.cpp" />
     <ClCompile Include="CardSix.cpp" />
+    <ClCompile Include="CardTen.cpp" />
     <ClCompile Include="CardThree.cpp" />
     <ClCompile Include="CardTwo.cpp" />
     <ClCompile Include="Cell.cpp" />
@@ -177,6 +181,8 @@
     <ClCompile Include="CMUgraphicsLib\jpeg\jquant1.c" />
     <ClCompile Include="CMUgraphicsLib\jpeg\jquant2.c" />
     <ClCompile Include="CMUgraphicsLib\jpeg\jutils.c" />
+    <ClCompile Include="CopyCardAction.cpp" />
+    <ClCompile Include="CutCardAction.cpp" />
     <ClCompile Include="DeleteGameObj.cpp" />
     <ClCompile Include="EditCardAction.cpp" />
     <ClCompile Include="Elevator.cpp" />
@@ -187,6 +193,7 @@
     <ClCompile Include="NewGame.cpp" />
     <ClCompile Include="OpenGrid.cpp" />
     <ClCompile Include="Output.cpp" />
+    <ClCompile Include="PasteCardAction.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="RollDiceAction.cpp" />
@@ -198,10 +205,14 @@
     <ClInclude Include="AddElevatorAction.h" />
     <ClInclude Include="ApplicationManager.h" />
     <ClInclude Include="Card.h" />
+    <ClInclude Include="CardEight.h" />
     <ClInclude Include="CardFive.h" />
     <ClInclude Include="CardFour.h" />
+    <ClInclude Include="CardNine.h" />
     <ClInclude Include="CardOne.h" />
+    <ClInclude Include="CardSeven.h" />
     <ClInclude Include="CardSix.h" />
+    <ClInclude Include="CardTen.h" />
     <ClInclude Include="CardThree.h" />
     <ClInclude Include="CardTwo.h" />
     <ClInclude Include="Cell.h" />
@@ -226,6 +237,8 @@
     <ClInclude Include="CMUgraphicsLib\jpeg\jpegint.h" />
     <ClInclude Include="CMUgraphicsLib\jpeg\jpeglib.h" />
     <ClInclude Include="CMUgraphicsLib\jpeg\jversion.h" />
+    <ClInclude Include="CopyCardAction.h" />
+    <ClInclude Include="CutCardAction.h" />
     <ClInclude Include="DEFS.h" />
     <ClInclude Include="DeleteGameObj.h" />
     <ClInclude Include="EditCardAction.h" />
@@ -237,6 +250,7 @@
     <ClInclude Include="NewGame.h" />
     <ClInclude Include="OpenGrid.h" />
     <ClInclude Include="Output.h" />
+    <ClInclude Include="PasteCardAction.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="RollDiceAction.h" />
     <ClInclude Include="SaveGrid.h" />

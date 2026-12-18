@@ -8,6 +8,10 @@
 #include "CardFour.h"
 #include "CardFive.h"
 #include "CardSix.h"
+#include "CardSeven.h"
+#include "CardEight.h"
+#include "CardNine.h"
+#include "CardTen.h"
 #include "Elevator.h"
 
 
@@ -173,7 +177,22 @@ void OpenGrid :: Build_Grid(ifstream& infile)
 				pGameObj = new CardSix(cardPosition);
 				pGameObj->Load(infile);
 				break;
-
+			case 7:
+				pGameObj = new CardSeven(cardPosition);
+				pGameObj->Load(infile);
+				break;
+			case 8:
+				pGameObj = new CardEight(cardPosition);
+				pGameObj->Load(infile);
+				break;
+			case 9:
+				pGameObj = new CardNine(cardPosition);
+				pGameObj->Load(infile);
+				break;
+			case 10:
+				pGameObj = new CardTen(cardPosition);
+				pGameObj->Load(infile);
+				break;
 			}
 			if (pGameObj != NULL)
 			{

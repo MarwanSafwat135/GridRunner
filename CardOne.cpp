@@ -34,6 +34,11 @@ void CardOne::Apply(Grid* pGrid, Player* pPlayer)
     pGrid->PrintErrorMessage("Card 1 executed: Deducted " + to_string(walletAmount) + " coins from your wallet.");
 }
 
+Card* CardOne::Clone() const
+{
+    return new CardOne(*this);
+}
+
 void CardOne::Save(ofstream & OutFile)
 {
     OutFile << cardNumber << " " << position.GetCellNum()<< " " << walletAmount << endl;

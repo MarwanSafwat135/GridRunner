@@ -9,6 +9,7 @@ public:
 
 
     virtual void Apply(Grid* pGrid, Player* pPlayer) override;
+    virtual Card* Clone() const override;
 
     virtual void Save(ofstream& OutFile) override;
     virtual void Load(ifstream& InFile) override;

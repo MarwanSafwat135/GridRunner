@@ -24,6 +24,7 @@ public:
 
     Cell* GetCell() const;
     void SetCell(Cell* cell);
+    void SetPosition(const CellPosition& pos);
 
     // Polymorphic Virtual Routines
     virtual void Draw(Output* pOut) const = 0;

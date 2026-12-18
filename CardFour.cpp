@@ -17,6 +17,11 @@ void CardFour::Apply(Grid* pGrid, Player* pPlayer)
 	pGrid->PrintErrorMessage("Card 4 executed: You get an immediate additional turn.");
 }
 
+Card* CardFour::Clone() const
+{
+	return new CardFour(*this);
+}
+
 void CardFour::Save(ofstream& OutFile)
 {
 	OutFile << cardNumber << " " << position.GetCellNum() << endl;

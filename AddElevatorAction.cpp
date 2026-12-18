@@ -43,7 +43,7 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
         //General Validation
         if (!pos.IsValidCell())
         {
-            pGrid->PrintErrorMessage("Error: Elevator cannot be placed out of the grid! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
+            pOut->PrintMessage("Error: Elevator cannot be placed out of the grid! Click on another cell Or Cancel the action by pressing the Cancel Icon ...");
             continue;
         }
 
@@ -53,7 +53,7 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
             // Target Validation: Cannot target itself
             if (pos.GetCellNum() == startPos.GetCellNum())
             {
-                pGrid->PrintErrorMessage("Error: Target cell cannot be the same as source cell! Click another cell...");
+                pOut->PrintMessage("Error: Target cell cannot be the same as source cell! Click another cell...");
                 continue;
             }          
         }
@@ -62,19 +62,19 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
         {
             if (pos.VCell() == 0 || pos.VCell() == 8)
             {
-                pGrid->PrintErrorMessage("Error: Source elevator cannot be placed in the first or last row! Click another cell...");
+                pOut->PrintMessage("Error: Source elevator cannot be placed in the first or last row! Click another cell...");
                 continue;
             }
         }
         if (pos.GetCellNum() == 1 || pos.GetCellNum() == 99)
         {
-            pGrid->PrintErrorMessage("Error: Elevator cannot be placed on cell 1 or cell 99! Click another cell...");
+            pOut->PrintMessage("Error: Elevator cannot be placed on cell 1 or cell 99! Click another cell...");
             continue;
         }
         //Check if it contains another GameObject
         if (pGrid->GetGameObject(pos) != nullptr)
         {
-            pGrid->PrintErrorMessage("Error: Cell already contains another object! Click an empty cell...");
+            pOut->PrintMessage("Error: Cell already contains another object! Click an empty cell...");
             continue;
 
         }

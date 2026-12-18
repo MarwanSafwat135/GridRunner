@@ -34,6 +34,11 @@ void CardTwo::Apply(Grid* pGrid, Player* pPlayer)
     pGrid->PrintErrorMessage("Card 2 executed: Added " + to_string(walletAmount) + " coins to your wallet.");
 }
 
+Card* CardTwo::Clone() const
+{
+    return new CardTwo(*this);
+}
+
 void CardTwo::Save(ofstream& OutFile)
 {
     OutFile << cardNumber << " " << position.GetCellNum() << " " << walletAmount << endl;

@@ -34,6 +34,11 @@ void CardSix::Apply(Grid* pGrid, Player* pPlayer)
     pGrid->PrintErrorMessage("Card 6 executed: Moved " + to_string(stepcount) + " steps backward.");
 }
 
+Card* CardSix::Clone() const
+{
+    return new CardSix(*this);
+}
+
 void CardSix::Save(ofstream& OutFile)
 {
     OutFile << cardNumber << " " << position.GetCellNum() << " " << stepcount << endl;
