@@ -177,3 +177,21 @@ void Player::AppendPlayerInfo(string & playersInfo) const
 	playersInfo += to_string(turnCount) + ", ";
 	playersInfo += to_string(stepCount) + ")";
 }
+
+void Player::MoveSteps(Grid* pGrid, int steps)
+{
+
+	CellPosition pos = pCell->GetCellPosition();
+	pos.AddCellNum(steps);
+	pGrid->UpdatePlayerCell(this, pos);
+	if (pCell->HasCard() || pCell->HasElevator()) {
+		pCell->GetGameObject()->Apply(pGrid, this);
+	}
+
+	IncreamentStep(steps);
+
+	if (pCell->GetCellPosition().GetCellNum() == 99) {
+		pGrid->SetEndGame(true);
+	}
+}
+

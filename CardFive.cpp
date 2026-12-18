@@ -29,7 +29,7 @@ void CardFive::ReadCardParameters(Grid* pGrid)
 void CardFive::Apply(Grid* pGrid, Player* pPlayer)
 {
     pGrid->PrintErrorMessage("You have reached Card 5. Click to continue ...");
-    pPlayer->Move(pGrid, stepcount);
+    pPlayer->MoveSteps(pGrid, stepcount);
     pGrid->UpdateInterface();
     pGrid->PrintErrorMessage("Card 5 executed: Moved " + to_string(stepcount) + " steps forward.");
 }
