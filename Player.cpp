@@ -150,14 +150,19 @@ void Player::Move(Grid* pGrid, int diceNumber)
 
 	// 3- Set the justRolledDiceNum with the passed diceNumber
 	justRolledDiceNum = diceNumber;
-	// 4- Get the player current cell position, say "pos", and add to it the diceNumber (update the position)
-	//    Using the appropriate function of CellPosition class to update "pos"
+	/* 4 - Get the player current cell position, say "pos", and add to it the diceNumber(update the position)
+	    Using the appropriate function of CellPosition class to update "pos"
+
 	CellPosition pos = pCell->GetCellPosition();
 	pos.AddCellNum(justRolledDiceNum);
+
 	// 5- Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed position, "pos" (the updated one)
 	//    the importance of this function is that it Updates the pCell pointer of the player and Draws it in the new position
+
 	pGrid->UpdatePlayerCell(this, pos);
+
 	// 6- Apply() the game object of the reached cell (if any)
+
 	if (pCell->HasCard() || pCell->HasElevator()) {
 		pCell->GetGameObject()->Apply(pGrid,this);
 	}
@@ -165,9 +170,12 @@ void Player::Move(Grid* pGrid, int diceNumber)
 	IncreamentStep(justRolledDiceNum);
 
 	// 7- Check if the player reached the end cell of the whole game, and if yes, Set end game with true: pGrid->SetEndGame(true)
+
 	if (pCell->GetCellPosition().GetCellNum() == 99) {
 		pGrid->SetEndGame(true);
-	}
+
+	}*/
+	MoveSteps(pGrid, justRolledDiceNum);
 }
 
 void Player::AppendPlayerInfo(string & playersInfo) const
@@ -180,18 +188,24 @@ void Player::AppendPlayerInfo(string & playersInfo) const
 
 void Player::MoveSteps(Grid* pGrid, int steps)
 {
-
+	// 4- Get the player current cell position, say "pos", and add to it the diceNumber (update the position)
+	//    Using the appropriate function of CellPosition class to update "pos"
 	CellPosition pos = pCell->GetCellPosition();
 	pos.AddCellNum(steps);
+	// 5- Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed position, "pos" (the updated one)
+	//    the importance of this function is that it Updates the pCell pointer of the player and Draws it in the new position
 	pGrid->UpdatePlayerCell(this, pos);
+	// 6- Apply() the game object of the reached cell (if any)
 	if (pCell->HasCard() || pCell->HasElevator()) {
 		pCell->GetGameObject()->Apply(pGrid, this);
 	}
 
 	IncreamentStep(steps);
-
+	// 7- Check if the player reached the end cell of the whole game, and if yes, Set end game with true: pGrid->SetEndGame(true)
+	//if (pCell->GetCellPosition().GetCellNum() == 99) {
 	if (pCell->GetCellPosition().GetCellNum() == 99) {
 		pGrid->SetEndGame(true);
 	}
+	
 }
 
