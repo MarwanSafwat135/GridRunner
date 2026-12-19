@@ -79,6 +79,12 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
             if (pPlayer->GetWallet() >= 20) {
                 pOut->PrintMessage("Downward Elevator! Pay 20 coins to stay? Write yes or no:");
                 string s = pIn->GetSrting(pOut);
+
+                while (s != "no" && s != "NO" && s != "No" && s != "Yes" && s != "YES" && s != "yes")
+                {
+                    pOut->PrintMessage("Invalid input! Please type 'yes' or 'no' to continue...");
+                    s = pIn->GetSrting(pOut);
+                }
                 if (s == "yes" || s == "YES" || s == "Yes") {
                     chosenCell = pPlayer->GetCell();          
                     pPlayer->SetWallet(pPlayer->GetWallet() - 20);
