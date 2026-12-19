@@ -85,7 +85,6 @@ void Elevator::Apply(Grid* pGrid, Player* pPlayer)
                     pOut->PrintMessage("Invalid input! Please type 'yes' or 'no' to continue...");
                     s = pIn->GetSrting(pOut);
                 }
-
                 if (s == "yes" || s == "YES" || s == "Yes") {
                     chosenCell = pPlayer->GetCell();          
                     pPlayer->SetWallet(pPlayer->GetWallet() - 20);
