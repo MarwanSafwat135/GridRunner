@@ -33,6 +33,8 @@ Output::Output()
 	UI.CellNumColor = LIGHTCYAN;
 
 	UI.CellColor_HasCard = DARKBLUE;
+	for (int i = 0; i < 3; i++)
+		UI.CardBought[i] = UI.CellColor_HasCard;
 	UI.CardNumFont = 24;
 	UI.CardNumColor = YELLOW;
 
@@ -203,9 +205,10 @@ void Output::DrawCell(const CellPosition& cellPos, int cardNum) const
 	pWind->SetPen(UI.GridLineColor, 1);
 	if (cardNum == -1)
 		pWind->SetBrush(UI.CellColor_NoCard);
+	else if(cardNum == 11 || cardNum == 12 || cardNum == 13)
+		pWind->SetBrush(UI.CardBought[cardNum - 11]);
 	else
 		pWind->SetBrush(UI.CellColor_HasCard);
-
 	pWind->DrawRectangle(cellStartX, cellStartY, cellStartX + UI.CellWidth, cellStartY + UI.CellHeight);
 
 	pWind->SetPen(UI.CellNumColor);
@@ -224,6 +227,7 @@ void Output::DrawCell(const CellPosition& cellPos, int cardNum) const
 		DrawCardNumber(cellPos, cardNum);
 
 }
+
 //TODO DrawPlayer as small circle
 void Output::DrawPlayer(const CellPosition& cellPos, int playerNum, color playerColor) const
 {

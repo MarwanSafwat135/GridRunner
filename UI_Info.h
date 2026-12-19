@@ -82,6 +82,7 @@ struct UI_Info	// User Interface Info
 	int ElevatorXOffset;		// Horizontal space offset for elevator
 	int ElevatorYOffset;		// Vertical space offset for elevator
 
+	color CardBought[3];			// The color of the card 11:13 when bought
 
 	color PlayerColors[MaxPlayerCount];	//  colors for GridRunners 1 to 4
 

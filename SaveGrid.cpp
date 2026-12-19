@@ -3,6 +3,9 @@
 #include "CellPosition.h"
 #include "GameObject.h"
 #include <fstream>
+#include "CardEleven.h"
+#include "CardTwelve.h"
+#include "CardThirteen.h"
 
 
 SaveGrid::SaveGrid(ApplicationManager * pApp) : Action(pApp)
@@ -64,6 +67,10 @@ void SaveGrid::Execute()
 		pGrid->PrintErrorMessage("Could not open file for saving...");
 		return;
 	}
+	CardEleven::ResetSaveFlag();
+	CardTwelve::ResetSaveFlag();
+	CardThirteen::ResetSaveFlag();
+
 	OutFile << countElevators << endl;
 	
 	pGrid->SaveAll(OutFile, ELEVATOR);

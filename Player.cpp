@@ -1,5 +1,5 @@
 #include "Player.h"
-
+#include "Card.h"
 #include "GameObject.h"
 
 Player::Player(Cell * pCell, int playerNum) : stepCount(0), wallet(100), playerNum(playerNum)
@@ -91,9 +91,20 @@ void Player::Draw(Output* pOut) const
 
 void Player::ClearDrawing(Output* pOut) const
 {
-	color cellColor = pCell->HasCard() ? UI.CellColor_HasCard : UI.CellColor_NoCard;
+	color cellColor;
 	
-	
+	if (pCell->HasCard())
+	{
+		int cardNum = pCell->HasCard()->GetCardNumber();
+		if (cardNum >= 11 && cardNum <= 13)
+			cellColor = UI.CardBought[cardNum - 11];
+		else
+			cellColor = UI.CellColor_HasCard;
+	}
+	else
+	{
+		cellColor = UI.CellColor_NoCard;
+	}
 	///TODO: use the appropriate output function to draw the player with "cellColor" (to clear it)
 	pOut->DrawPlayer(pCell->GetCellPosition(), playerNum, cellColor);
 }

@@ -12,6 +12,9 @@
 #include "CardEight.h"
 #include "CardNine.h"
 #include "CardTen.h"
+#include "CardEleven.h"
+#include "CardTwelve.h"
+#include "CardThirteen.h"
 #include "Elevator.h"
 
 
@@ -74,6 +77,9 @@ void OpenGrid :: Build_Grid(ifstream& infile)
 	int Cell_num;
 	GameObject* pGameObj;
 	CellPosition pos(1);
+	CardEleven::ResetLoadFlag();
+	CardTwelve::ResetLoadFlag();
+	CardThirteen::ResetLoadFlag();
 	for (int i = 1; i < 100; i++)
 	{
 		if (pGrid->HasCard(pos) || pGrid->HasElevator(pos))
@@ -191,6 +197,18 @@ void OpenGrid :: Build_Grid(ifstream& infile)
 				break;
 			case 10:
 				pGameObj = new CardTen(cardPosition);
+				pGameObj->Load(infile);
+				break;
+			case 11:
+				pGameObj = new CardEleven(cardPosition);
+				pGameObj->Load(infile);
+				break;
+			case 12:
+				pGameObj = new CardTwelve(cardPosition);
+				pGameObj->Load(infile);
+				break;
+			case 13:
+				pGameObj = new CardThirteen(cardPosition);
 				pGameObj->Load(infile);
 				break;
 			}

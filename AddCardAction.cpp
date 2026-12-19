@@ -13,6 +13,9 @@
 #include "CardEight.h"
 #include "CardNine.h"
 #include "CardTen.h"
+#include "CardEleven.h"
+#include "CardTwelve.h"
+#include "CardThirteen.h"
 
 AddCardAction::AddCardAction(ApplicationManager* pApp) : Action(pApp)
 {
@@ -77,10 +80,10 @@ void AddCardAction::ReadActionParameters()
 		return;
 
 	// 3- Read a correct "cardNumber" parameter and set its data member
-	pOut->PrintMessage("Enter card number from 1 to 10...");
+	pOut->PrintMessage("Enter card number from 1 to 13...");
 	int cardnum = pIn->GetInteger(pOut);
-	while (!(cardnum >= 1 && cardnum <= 10)) {
-		pOut->PrintMessage("Invalid Number! Enter a valid number from 1 to 10...");
+	while (!(cardnum >= 1 && cardnum <= 13)) {
+		pOut->PrintMessage("Invalid Number! Enter a valid number from 1 to 13...");
 		cardnum = pIn->GetInteger(pOut);
 	}
 	cardNumber = cardnum;
@@ -136,6 +139,15 @@ void AddCardAction::Execute()
 		break;
 	case 10:
 		pCard = new CardTen(cardPosition);
+		break;
+	case 11:
+		pCard = new CardEleven(cardPosition);
+		break;
+	case 12:
+		pCard = new CardTwelve(cardPosition);
+		break;
+	case 13:
+		pCard = new CardThirteen(cardPosition);
 		break;
 	}
 
