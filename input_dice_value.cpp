@@ -57,7 +57,7 @@ void input_dice_value::Execute()
 
 		RollDiceAction rollAction(pManager);
 		rollAction.Execute();
-		return; 
+		return;
 	}
 }
 input_dice_value::~input_dice_value()
