@@ -4,6 +4,9 @@
 #include "Output.h"
 #include "Grid.h"
 #include "Card.h"
+#include "CardEleven.h"
+#include "CardTwelve.h"
+#include "CardThirteen.h"
 
 EditCardAction::EditCardAction(ApplicationManager* pApp) : Action(pApp)
 {
@@ -76,6 +79,12 @@ void EditCardAction::Execute()
 
 	if (pCard)
 	{
+		if (pCard->GetCardNumber() == 11)
+			CardEleven::ResetParameters();
+		else if (pCard->GetCardNumber() == 12)
+			CardTwelve::ResetParameters();
+		else if (pCard->GetCardNumber() == 13)
+			CardThirteen::ResetParameters();
 		pCard->ReadCardParameters(pGrid);
 	}
 }

@@ -234,6 +234,20 @@ void Grid::UpdateInterface() const
     }
 }
 
+void Grid::RedrawGrid() const
+{
+    for (int i = NumVerticalCells - 1; i >= 0; i--)
+        for (int j = 0; j < NumHorizontalCells; j++)
+            CellList[i][j]->DrawCellOrCard(pOut);
+
+    for (int i = NumVerticalCells - 1; i >= 0; i--)
+        for (int j = 0; j < NumHorizontalCells; j++)
+            CellList[i][j]->DrawElevator(pOut);
+
+    for (int i = 0; i < MaxPlayerCount; i++)
+        PlayerList[i]->Draw(pOut);
+}
+
 void Grid::PrintErrorMessage(string msg)
 {
     pOut->PrintMessage(msg);
@@ -264,7 +278,7 @@ void Grid::Win()const
             winnerIndex = i;
         }
         else if (PlayerList[i]->GetWallet() == PlayerList[winnerIndex]->GetWallet() &&
-            PlayerList[i]->GetStep() > PlayerList[winnerIndex]->GetStep())
+            PlayerList[i]->GetStep() < PlayerList[winnerIndex]->GetStep())
         {
             winnerIndex = i;
         }
