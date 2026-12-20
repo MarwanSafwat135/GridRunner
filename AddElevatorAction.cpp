@@ -62,7 +62,7 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
                 pOut->PrintMessage("Error: Source elevator cannot be placed in the first or last row! Click another cell...");
                 continue;
             }
-            //
+            
 
         if (pos.GetCellNum() == 1 || pos.GetCellNum() == 99)
         {
