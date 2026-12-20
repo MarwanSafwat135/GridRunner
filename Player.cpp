@@ -208,7 +208,6 @@ void Player::MoveSteps(Grid* pGrid, int steps)
 	if (pCell->HasCard() || pCell->HasElevator()) {
 		pCell->GetGameObject()->Apply(pGrid, this);
 	}
-
 	IncreamentStep(steps);
 	// 7- Check if the player reached the end cell of the whole game, and if yes, Set end game with true: pGrid->SetEndGame(true)
 	//if (pCell->GetCellPosition().GetCellNum() == 99) {

@@ -255,14 +255,14 @@ void Grid::PrintErrorMessage(string msg)
     pIn->GetPointClicked(x, y);
     pOut->ClearStatusBar();
 }
-void Grid::Win ()const 
+void Grid::Win()const
 {
     Output* pOut = GetOutput();
 
     if (!GetEndGame() || currPlayerNumber != 0)
-        return ;
+        return;
 
-    int winnerIndex = -1; 
+    int winnerIndex = -1;
 
     for (int i = 0; i < MaxPlayerCount; i++)
     {
@@ -286,10 +286,10 @@ void Grid::Win ()const
 
     if (winnerIndex != -1)
     {
-       Input* pIn = GetInput();
-       pOut->PrintMessage("Player number " + to_string(PlayerList[winnerIndex]->GetPlayernum()) + " won! Click to continue...");
-       int x, y;
-       pIn->GetPointClicked(x, y);
-       pOut->ClearStatusBar();      
-    }  
+        Input* pIn = GetInput();
+        pOut->PrintMessage("Player number " + to_string(PlayerList[winnerIndex]->GetPlayernum()) + " won! Click to continue...");
+        int x, y;
+        pIn->GetPointClicked(x, y);
+        pOut->ClearStatusBar();
+    }
 }
