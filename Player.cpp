@@ -8,9 +8,7 @@ Player::Player(Cell * pCell, int playerNum) : stepCount(0), wallet(100), playerN
 	this->turnCount = 0;
 	this->num_of_turns_canceled = 0;
 	this->turns_banned = 0;
-	this->num_banned = 0;
 	this->counter_for_30_coins_wallet_rule = 0;
-	this->get_banned = false;
 
 	// Make all the needed initialization or validations
 }
@@ -73,9 +71,7 @@ void Player :: set_data_default()
 	this->turnCount = 0;
 	this->num_of_turns_canceled = 0;
 	this->turns_banned = 0;
-	this->num_banned = 0;
 	this->counter_for_30_coins_wallet_rule = 0;
-	this->get_banned = false;
 }
 
 // ====== Drawing Functions ======
@@ -109,10 +105,11 @@ void Player::ClearDrawing(Output* pOut) const
 	pOut->DrawPlayer(pCell->GetCellPosition(), playerNum, cellColor);
 }
 
-bool Player::BannedTurns(int turns) {
-	get_banned = true;
-	num_banned = turns;
-	return get_banned;
+bool Player::BannedTurns(int turns)
+{
+	turns_banned += turns;
+	return turns_banned > 0;
+	
 }
 
 // ====== Game Functions ======
@@ -135,21 +132,22 @@ void Player::Move(Grid* pGrid, int diceNumber)
 	turnCount++;
 	// 2- Check the turnCount to know if the wallet recharge turn comes (recharge wallet instead of move)
 	//    If yes, recharge wallet and reset the turnCount and return from the function (do NOT move)
+
+
+	if (turns_banned > 0)
+	{
+		turns_banned--;
+		num_of_turns_canceled++;
+		if (turnCount == 4)
+			turnCount = 0;
+
+		pGrid->PrintErrorMessage("You are banned from playing this turn. Click to continue...");
+		return;
+	}
 	if (turnCount == 4) {
 		turnCount = 0;
 		SetWallet(GetWallet() + diceNumber * 10);
 		pGrid->PrintErrorMessage(to_string(diceNumber * 10) + "coins have been added to your wallet, click to continue...");
-		return;
-	}
-
-	if (get_banned) {
-		num_of_turns_canceled++;
-		turns_banned++;
-		if (turns_banned == num_banned) {
-			get_banned = false;
-			turns_banned = 0;
-		}
-		pGrid->PrintErrorMessage("Your banned from moving this turn, can't move...");
 		return;
 	}
 

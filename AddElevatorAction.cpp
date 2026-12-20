@@ -63,6 +63,7 @@ void AddElevatorAction::getValidCell(CellPosition& pos,bool isTargetCellElevator
                 continue;
             }
 
+
         if (pos.GetCellNum() == 1 || pos.GetCellNum() == 99)
         {
             pOut->PrintMessage("Error: Elevator cannot be placed on cell 1 or cell 99! Click another cell...");

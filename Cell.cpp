@@ -69,3 +69,9 @@ void Cell::DrawElevator(Output* pOut) const
 	if (HasElevator())
 		pGameObject->Draw(pOut); // Draw elevator
 }
+
+Cell::~Cell()
+{
+	if (pGameObject != NULL)
+		delete pGameObject;
+}
